@@ -69,6 +69,9 @@ namespace FileSorts
 		mSortTypes.push_back(SortType(SYSTEM_RELEASEDATE_DESCENDING, &compareSystemReleaseYear, false, _("SYSTEM, RELEASE YEAR, DESCENDING"), _U("\uF161 ")));
 		mSortTypes.push_back(SortType(RELEASEDATE_SYSTEM_ASCENDING, &compareReleaseYearSystem, true, _("RELEASE YEAR, SYSTEM, ASCENDING"), _U("\uF160 ")));
 		mSortTypes.push_back(SortType(RELEASEDATE_SYSTEM_DESCENDING, &compareReleaseYearSystem, false, _("RELEASE YEAR, SYSTEM, DESCENDING"), _U("\uF161 ")));
+
+		mSortTypes.push_back(SortType(SORTNAME_ASCENDING, &compareSortName, true, _("SORTNAME, ASCENDING"), _U("\uF15d ")));
+		mSortTypes.push_back(SortType(SORTNAME_DESCENDING, &compareSortName, false, _("SORTNAME, DESCENDING"), _U("\uF15e ")));
 	}
 
 	//returns if file1 should come before file2
@@ -222,5 +225,19 @@ namespace FileSorts
 		std::string system1 = ((FileData*)file1)->getSourceFileData()->getSystemName();
 		std::string system2 = ((FileData*)file2)->getSourceFileData()->getSystemName();
 		return Utils::String::compareIgnoreCase(system1, system2) < 0;		
+	}
+
+	bool compareSortName(const FileData* file1, const FileData* file2)
+	{
+		std::string name1 = file1->getMetadata().get("sortname");
+		std::string name2 = file2->getMetadata().get("sortname");
+
+		if(name1.empty()){
+			name1 = ((FileData *) file1)->getName();
+		}
+		if(name2.empty()){
+			name2 = ((FileData *) file2)->getName();
+		}
+		return Utils::String::compareIgnoreCase(name1, name2) < 0;
 	}
 };
